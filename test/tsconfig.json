@@ -1,5 +1,11 @@
 {
 	"extends": "../tsconfig.json",
+	"dependencies": { ... },
+  "devDependencies": { ... },
+  "overrides": {
+    "undici": "^7.24.0",
+    "ws": "^8.20.0"
+  },
 	"compilerOptions": {
 		"types": ["@cloudflare/vitest-pool-workers"]
 	},
