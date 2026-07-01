@@ -1,4 +1,5 @@
-# Rate Limiter Worker API Documentation
+# Custom Rate Limiter Worker API Documentation
+**By New Light Devlopment**
 
 This API documentation covers the deployment and structural contract of the Cloudflare Worker Rate Limiter utility. The service supports evaluating incoming requests via **GET (Query Parameters)** or **POST (JSON Payloads)** using Upstash Redis-backed sliding window algorithms.
 
@@ -45,7 +46,7 @@ When handling an incoming `GET` request, the worker automatically extracts the t
 ### Example Request
 
 ```http
-GET https://rate-limiter.your-subdomain.workers.dev/?id=premium HTTP/1.1
+GET https://custom-rate-limiter.new-light.workers.dev/?id=premium HTTP/1.1
 Host: rate-limiter.your-subdomain.workers.dev
 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)
 CF-Connecting-IP: 192.0.2.1
