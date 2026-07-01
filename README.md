@@ -47,7 +47,7 @@ When handling an incoming `GET` request, the worker automatically extracts the t
 
 ```http
 GET https://custom-rate-limiter.new-light.workers.dev/?id=premium HTTP/1.1
-Host: rate-limiter.your-subdomain.workers.dev
+Host: custom-rate-limiter.new-light.workers.dev
 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)
 CF-Connecting-IP: 192.0.2.1
 
