@@ -1,7 +1,6 @@
 import {
 	env,
 	createExecutionContext,
-	waitOnExecutionContext,
 	SELF,
 } from "cloudflare:test";
 import { describe, it, expect } from "vitest";
@@ -11,19 +10,28 @@ import worker from "../src/index";
 // `Request` to pass to `worker.fetch()`.
 const IncomingRequest = Request<unknown, IncomingRequestCfProperties>;
 
-describe("Hello World worker", () => {
-	it("responds with Hello World! (unit style)", async () => {
+describe("Tag analytics worker", () => {
+	it("describes the analytics service", async () => {
 		const request = new IncomingRequest("http://example.com");
-		// Create an empty context to pass to `worker.fetch()`.
-		const ctx = createExecutionContext();
-		const response = await worker.fetch(request, env, ctx);
-		// Wait for all `Promise`s passed to `ctx.waitUntil()` to settle before running test assertions
-		await waitOnExecutionContext(ctx);
-		expect(await response.text()).toMatchInlineSnapshot(`"Hello World!"`);
+		const response = await worker.fetch(request, env, createExecutionContext());
+		expect(await response.json()).toEqual({
+			message:
+				"Tag-based analytics worker: record members by tag and query approximate unique counts.",
+		});
 	});
 
-	it("responds with Hello World! (integration style)", async () => {
-		const response = await SELF.fetch("https://example.com");
-		expect(await response.text()).toMatchInlineSnapshot(`"Hello World!"`);
+	it("rejects tracking requests without valid tag and member values", async () => {
+		const request = new IncomingRequest("http://example.com/track", {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ tag: "campaign" }),
+		});
+		const response = await worker.fetch(request, env, createExecutionContext());
+		expect(response.status).toBe(400);
+	});
+
+	it("rejects count requests without a tag", async () => {
+		const response = await SELF.fetch("https://example.com/count");
+		expect(response.status).toBe(400);
 	});
 });
